@@ -1,0 +1,14 @@
+{
+  "name": "product-cutout",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "cd worker && uv sync --python 3.12 && cd .. && mkdir -p checkpoints && test -f checkpoints/depth_pro.pt || curl -fL -o checkpoints/depth_pro.pt https://ml-site.cdn-apple.com/models/depth-pro/depth_pro.pt",
+    "dev": "bun --hot server.ts",
+    "start": "NODE_ENV=production bun server.ts",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product cutout · Depth Pro</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Product cutout</h1>
+      <p class="tagline">Separate a product from its background using estimated depth from Apple Depth Pro.</p>
+      <p id="model-status" class="model-status" role="status" aria-live="polite">Checking model…</p>
+    </header>
+
+    <main class="layout">
+      <section class="stage" aria-label="Photo">
+        <label id="dropzone" class="dropzone">
+          <input id="file-input" type="file" accept="image/*,.heic" />
+          <span class="dropzone__title">Drop a product photo here or choose a file</span>
+          <span class="dropzone__hint">Works best when the product stands clear of the wall behind it, on a floor or table.</span>
+        </label>
+
+        <div id="viewer" class="viewer" hidden>
+          <canvas
+            id="canvas"
+            role="img"
+            aria-label="Product photo with the cutout preview. Click the product to select it if the automatic choice is wrong."
+          ></canvas>
+        </div>
+
+        <p id="busy" class="busy" role="status" aria-live="polite"></p>
+      </section>
+
+      <aside class="panel" aria-label="Cutout settings">
+        <div class="panel__group">
+          <button id="new-photo" type="button" class="button button--secondary" hidden>Use another photo</button>
+          <fieldset class="segmented">
+            <legend>View</legend>
+            <label><input type="radio" name="view" value="cutout" checked /> Cutout</label>
+            <label><input type="radio" name="view" value="mask" /> Mask</label>
+            <label><input type="radio" name="view" value="original" /> Original</label>
+          </fieldset>
+          <label class="field">
+            Background
+            <select id="background">
+              <option value="checker">Checkerboard</option>
+              <option value="white">White</option>
+              <option value="black">Black</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="controls" class="panel__group" hidden>
+          <h2>Separation</h2>
+          <div class="slider">
+            <label for="cutoff">Cut-off distance</label>
+            <output id="cutoff-value" for="cutoff"></output>
+            <input id="cutoff" type="range" step="0.01" />
+            <button id="cutoff-auto" type="button" class="button button--link">Reset to automatic</button>
+          </div>
+
+          <div class="slider">
+            <label for="max-step">Split at depth jumps over</label>
+            <output id="max-step-value" for="max-step"></output>
+            <input id="max-step" type="range" min="1" max="15" step="0.5" value="4" />
+          </div>
+
+          <label class="toggle">
+            <input id="remove-ground" type="checkbox" checked />
+            Remove floor or table
+          </label>
+          <p id="ground-note" class="hint"></p>
+          <div class="slider" id="ground-slider">
+            <label for="ground-tolerance">Floor tolerance</label>
+            <output id="ground-tolerance-value" for="ground-tolerance"></output>
+            <input id="ground-tolerance" type="range" min="0.5" max="10" step="0.5" value="2" />
+          </div>
+
+          <div class="slider">
+            <label for="softness">Edge refinement</label>
+            <output id="softness-value" for="softness"></output>
+            <input id="softness" type="range" min="0" max="24" step="1" value="8" />
+          </div>
+        </div>
+
+        <div id="selection" class="panel__group" hidden>
+          <h2>Product</h2>
+          <p id="selection-text" class="hint"></p>
+          <button id="selection-reset" type="button" class="button button--link" hidden>Use automatic selection</button>
+        </div>
+
+        <div id="export" class="panel__group" hidden>
+          <button id="download" type="button" class="button">Download PNG</button>
+          <div id="info" class="info"></div>
+        </div>
+      </aside>
+    </main>
+
+    <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+
+    <script type="module" src="./app.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+[project]
+name = "product-cutout-worker"
+version = "0.1.0"
+description = "Depth Pro inference worker for the product cutout demo."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "depth_pro @ git+https://github.com/apple-aiml-research/ml-depth-pro.git",
+    "numpy<2",
+    "pillow",
+]
+
+[tool.uv]
+package = false
